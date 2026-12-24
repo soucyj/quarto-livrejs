@@ -1,0 +1,18 @@
+% livrejs-colors.sty — the livrejs palette.
+% Loaded by livrejs.cls and by the standalone TikZ figures converted to SVG
+% for the web: one source for every colour. The web theme
+% (styles/livrejs.scss) repeats these values: change both together.
+\ProvidesPackage{livrejs-colors}[2026/12/24 v1.0 livrejs palette]
+\RequirePackage{xcolor}
+\definecolor{sectioncolor}{RGB}{28, 63, 110}    % dark blue: headings, labels
+\definecolor{thmboxbg}{RGB}{228, 238, 252}      % pale blue: theorem boxes
+\definecolor{histboxbg}{RGB}{252, 246, 232}     % warm ivory: historical notes
+\definecolor{coveraccent}{RGB}{196, 142, 58}    % warm gold: cover band
+\definecolor{covernavy}{RGB}{13, 27, 51}        % very dark blue: cover
+\definecolor{excerptbg}{RGB}{242, 242, 242}     % pale grey: quotations
+% Activities: green for computer work (Python), ochre for the classroom
+\definecolor{infocolor}{RGB}{46, 125, 50}
+\definecolor{infoboxbg}{RGB}{233, 245, 234}
+\colorlet{classroomcolor}{coveraccent}
+\definecolor{classroomboxbg}{RGB}{253, 240, 219}
+\endinput

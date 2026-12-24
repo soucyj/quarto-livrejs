@@ -1,0 +1,80 @@
+# Builds both books (English and French, web and PDF) and publishes them
+# on GitHub Pages: https://<user>.github.io/<repository>/
+# Settings → Pages → Source must be set to "GitHub Actions".
+name: Publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the sources
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Install TinyTeX
+        run: quarto install tinytex --update-path
+
+      # Quarto installs missing packages while it builds the PDF, but the
+      # TikZ figures are compiled by _scripts/pre-render.py, which calls
+      # lualatex directly; biber is a program, not a package. Everything
+      # is installed up front so that the build does not depend on it.
+      - name: Install LaTeX packages
+        run: |
+          tlmgr update --self
+          tlmgr install biber biblatex csquotes \
+            standalone pgf pgfplots xkeyval xstring mathtools amsmath tools \
+            fontspec unicode-math luaotfload lualibs lua-uni-algos luatex85 \
+            babel-french babel-english hyphen-french siunitx translations \
+            tcolorbox environ trimspaces answers titlesec fancyhdr needspace \
+            eso-pic ccicons xurl fontawesome5 booktabs listings parskip \
+            microtype geometry hyperref xcolor etoolbox l3packages \
+            tex-gyre fira newcomputermodern
+
+      - name: Install Poppler
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes poppler-utils
+
+      - name: Build the English book
+        run: quarto render --profile en
+
+      - name: Build the French book
+        run: quarto render --profile fr
+
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _book
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

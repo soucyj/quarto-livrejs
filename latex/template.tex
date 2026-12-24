@@ -1,0 +1,40 @@
+% ═══════════════════════════════════════════════════════════════════════
+%  Pandoc template of the PDF (format: pdf → template in _quarto.yml)
+%
+%  Deliberately minimal: the layout comes from livrejs.cls. The filter
+%  (_filters/livrejs.lua) turns the Markdown into environments of the
+%  class and adds the cover, the credits page, the table of contents, the
+%  solutions and the bibliography.
+% ═══════════════════════════════════════════════════════════════════════
+\makeatletter
+\def\input@path{{latex/}}   % the class and packages of the book
+\makeatother
+\documentclass[$if(lang)$$lang$$endif$]{livrejs}
+\usepackage{ccicons}         % Creative Commons icons (licence notice)
+\usepackage{xurl}            % long URLs break in footnotes
+
+$for(bibliography)$
+\addbibresource{$bibliography$}
+$endfor$
+
+\input{macros}
+
+% ── Commands used in the LaTeX written by pandoc ─────────────────────
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\bookmarksetup}[1]{}   % inserted by Quarto, not needed here
+
+% ── Metadata (from _quarto-<profile>.yml) ────────────────────────────
+\title{$title$}
+\subtitle{$subtitle$}
+\author{$for(author)$$author$$sep$ \and $endfor$}
+\institution{$institution$}
+\department{$department$}
+\date{$if(date)$$date$$else$\today$endif$}
+\hypersetup{pdftitle={$title$$if(subtitle)$ : $subtitle$$endif$},
+            pdfauthor={$for(author)$$author$$sep$, $endfor$}}
+
+\begin{document}
+$body$
+\end{document}

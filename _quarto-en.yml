@@ -1,0 +1,44 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  English book — profile "en" (the default)
+#    quarto render            or   quarto render --profile en
+# ═══════════════════════════════════════════════════════════════════════
+lang: en
+toc-title: "On this page"
+
+project:
+  output-dir: _book/en
+
+# Shown on the PDF cover (latex/template.tex)
+institution: "Your institution"
+department: "Your department"
+
+book:
+  title: "A Book Template"
+  subtitle: "Mathematics on the web and in print"
+  author: "Your Name"
+  date: today
+  date-format: "MMMM D, YYYY"
+  output-file: book          # → _book/en/book.pdf
+  chapters:
+    - href: index.qmd
+      text: About this book
+    - chapters/01-transformations.qmd
+    - chapters/02-fixed-points.qmd
+  # Appendices are lettered A, B...; solutions and references follow,
+  # without a letter.
+  appendices:
+    - chapters/appendix-python.qmd
+    - chapters/solutions.qmd
+    - chapters/references.qmd
+  downloads: [pdf]
+  search: true
+  page-navigation: true
+  sidebar:
+    tools:
+      - icon: translate
+        href: ../fr/
+        text: "Français"
+  page-footer:
+    center: |
+      Made with <a href="https://quarto.org">Quarto</a> and
+      <a href="https://github.com/soucyj/quarto-livrejs">quarto-livrejs</a>.

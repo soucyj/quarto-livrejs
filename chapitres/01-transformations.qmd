@@ -1,0 +1,162 @@
+# Transformations du plan {#chap:transformations}
+
+En 1872, Felix Klein a proposé de classer les géométries selon les
+transformations qui les laissent inchangées [@Klein1872].[^klein] Ce
+premier chapitre montre, sur ce thème, les éléments de base du gabarit :
+encadrés, démonstrations, équations numérotées, figures, tableaux et
+exercices.
+
+[^klein]: C'est le *programme d'Erlangen*. Les notes de bas de page
+deviennent des notes en marge sur le Web et restent en bas de page dans
+le PDF.
+
+## Définitions {#sec:definitions}
+
+::: {.definition #def:transformation title="Transformation"}
+Une [transformation]{.defi} du plan est une bijection $f$ du plan sur
+lui-même. Une [isométrie]{.defi} est une transformation qui conserve les
+distances : $\norm{f(P) - f(Q)} = \norm{P - Q}$ pour tous points $P$ et
+$Q$.
+:::
+
+Toutes les isométries que nous rencontrerons sont *affines* : en
+coordonnées, elles s'écrivent
+\begin{equation}\label{eq:affine}
+  f\col{x}{y} = \mat{a}{b}{c}{d}\col{x}{y} + \col{e}{f},
+\end{equation}
+où la matrice est orthogonale. L'équation \eqref{eq:affine} est numérotée
+par LaTeX dans le PDF et par le filtre sur le Web, avec le même numéro.
+
+::: {.exemple #ex:rotation title="Rotation autour de l'origine"}
+La rotation d'angle $\theta$ autour de l'origine est
+$$
+  r_\theta\col{x}{y} = \mat{\cos\theta}{-\sin\theta}{\sin\theta}{\cos\theta}\col{x}{y}.
+$$
+Pour $\theta = 60^\circ$, le point $(1, 0)$ a pour image
+$\left(\tfrac12\,;\,\tfrac{\sqrt3}{2}\right) \approx (\num{0.5}\,;\,\num{0.866})$ :
+voir la figure \ref{fig:rotation}.
+:::
+
+::: {#fig:rotation}
+![](../figures/tikz/rotation.tikz)
+
+Le triangle $ABC$ et son image $A'B'C'$ par la rotation de centre $O$ et
+d'angle $60^\circ$. La figure est écrite une seule fois en TikZ : elle est
+insérée telle quelle dans le PDF et convertie en SVG pour le Web.
+:::
+
+::: {.remarque #rem:numbers title="Nombres"}
+`\num{1234567.891}` affiche \num{1234567.891} : chiffres groupés par trois,
+virgule décimale en français et point décimal en anglais. Le format suit
+la langue (`lang`) du livre, dans le PDF (siunitx) comme sur le Web.
+:::
+
+## Isométries {#sec:isometries}
+
+::: {.theoreme #thm:composition title="Composition d'isométries"}
+La composée de deux isométries est une isométrie, de même que l'inverse
+d'une isométrie. Les isométries du plan forment un groupe.
+:::
+
+::: {.demonstration}
+Si $f$ et $g$ conservent les distances, alors
+$\norm{f(g(P)) - f(g(Q))} = \norm{g(P) - g(Q)} = \norm{P - Q}$. Si $f$
+conserve les distances, cette égalité appliquée à $f^{-1}(P)$ et à
+$f^{-1}(Q)$ montre que $f^{-1}$ les conserve aussi. L'identité est une
+isométrie et la composition est associative.
+:::
+
+::: {.corollaire #cor:rotations title="Rotations"}
+Les rotations autour d'un point fixe forment un sous-groupe des
+isométries.
+:::
+
+Le tableau \ref{tab:isometries} présente les quatre types d'isométries du
+plan, classés selon leurs points fixes.
+
+::: {#tab:isometries}
+Les isométries du plan.
+
+| Isométrie          | Conserve l'orientation | Points fixes        |
+|:-------------------|:----------------------:|:--------------------|
+| Translation        | oui                    | aucun (sauf $\mathrm{id}$) |
+| Rotation           | oui                    | le centre           |
+| Réflexion          | non                    | une droite          |
+| Symétrie glissée   | non                    | aucun               |
+:::
+
+::: {.historique #hist:euclid title="Euclide et les premières définitions" needspace="14"}
+::: {.portrait src="../figures/portraits/euclide.jpg" legende="Euclide, imaginé par Juste de Gand vers 1474." credit="Domaine public, Wikimedia Commons."}
+Les *Éléments* d'Euclide (vers 300 av. J.-C.) s'ouvrent sur vingt-trois
+définitions, puis cinq postulats. La quatrième proposition du livre I
+démontre le cas d'isométrie côté-angle-côté en *déplaçant* un triangle
+sur un autre : une transformation, deux mille ans avant Klein
+[@Heath1908].
+:::
+:::
+
+::: {.extrait}
+Un point est ce qui n'a aucune partie. Une ligne est une longueur sans
+largeur.
+
+--- Euclide, *Éléments*, livre I, définitions 1 et 2 [@Heath1908]
+:::
+
+::: {.secondaire #cls:tracing title="Papier calque"}
+Avant toute formule, les élèves peuvent trouver l'image d'une figure par
+une rotation avec du papier calque et une punaise au centre. La formule
+de l'exemple \ref{ex:rotation} explique ensuite ce qu'ils ont observé.
+:::
+
+::: {.outil #tool:geogebra title="GeoGebra"}
+L'outil *Rotation* de GeoGebra trace $A'B'C'$ à partir de $ABC$ ; en
+déplaçant un sommet, on voit que les distances et les angles sont
+conservés.
+:::
+
+## Exercices {.unnumbered .exercices}
+
+:::: {.exercice #exo:composition}
+Soit $r$ la rotation d'angle $90^\circ$ autour de l'origine et $s$ la
+réflexion par rapport à l'axe des $x$.
+
+a) Donnez les matrices de $r$ et de $s$.
+b) Calculez $r \circ s$ et $s \circ r$. Sont-elles égales ?
+
+::: solution
+a) $r = \mat{0}{-1}{1}{0}$ et $s = \mat{1}{0}{0}{-1}$.
+b) $r \circ s = \mat{0}{1}{1}{0}$ (réflexion par rapport à $y = x$) et
+   $s \circ r = \mat{0}{-1}{-1}{0}$ (réflexion par rapport à $y = -x$) :
+   elles diffèrent, le groupe n'est pas commutatif.
+:::
+::::
+
+:::: {.exercice .python #exo:python}
+Écrivez une fonction Python qui applique la rotation de l'exemple
+\ref{ex:rotation} à une liste de points, puis vérifiez qu'elle conserve
+la distance entre $(1; 2)$ et $(4; 6)$.
+
+::: solution
+```python
+from math import cos, sin, radians, dist
+
+def rotation(points, angle):
+    t = radians(angle)
+    return [(x*cos(t) - y*sin(t), x*sin(t) + y*cos(t)) for x, y in points]
+
+P, Q = rotation([(1, 2), (4, 6)], 60)
+print(dist(P, Q))   # 5.0, comme dist((1, 2), (4, 6))
+```
+:::
+::::
+
+:::: {.exercice .classe #exo:classroom}
+Concevez une activité de dix minutes dans laquelle les élèves découvrent,
+avec du papier calque, qu'une rotation conserve les angles.
+
+::: solution
+Par exemple : tracer un triangle, le décalquer, faire tourner le calque
+autour d'un point punaisé, piquer les sommets à travers, puis mesurer les
+angles des deux triangles au rapporteur et les comparer.
+:::
+::::

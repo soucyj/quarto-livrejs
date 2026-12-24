@@ -1,0 +1,47 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  Livre en français — profil « fr »
+#    quarto render --profile fr      quarto preview --profile fr
+# ═══════════════════════════════════════════════════════════════════════
+lang: fr
+toc-title: "Dans ce chapitre"
+
+project:
+  output-dir: _book/fr
+
+# Affichés sur la couverture du PDF (latex/template.tex)
+institution: "Votre établissement"
+department: "Votre département"
+
+language:
+  title-block-author-single: "Auteur"
+
+book:
+  title: "Un gabarit de livre"
+  subtitle: "Des mathématiques sur le Web et sur papier"
+  author: "Votre nom"
+  date: today
+  date-format: "D MMMM YYYY"
+  output-file: livre         # → _book/fr/livre.pdf
+  chapters:
+    - href: index.qmd
+      text: À propos de ce livre
+    - chapitres/01-transformations.qmd
+    - chapitres/02-points-fixes.qmd
+  # Annexes numérotées A, B... ; les solutions et la bibliographie
+  # suivent, sans lettre.
+  appendices:
+    - chapitres/annexe-python.qmd
+    - chapitres/solutions.qmd
+    - chapitres/bibliographie.qmd
+  downloads: [pdf]
+  search: true
+  page-navigation: true
+  sidebar:
+    tools:
+      - icon: translate
+        href: ../en/
+        text: "English"
+  page-footer:
+    center: |
+      Réalisé avec <a href="https://quarto.org">Quarto</a> et
+      <a href="https://github.com/soucyj/quarto-livrejs">quarto-livrejs</a>.

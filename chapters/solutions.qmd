@@ -1,0 +1,12 @@
+# Solutions {.unnumbered}
+
+<!-- In the PDF, the solutions written by the answers package are
+     gathered here, chapter by chapter. On the web, each solution is a
+     collapsible block under its exercise. -->
+::: {.book-solutions}
+:::
+
+::: {.content-visible when-format="html"}
+On the web, each solution is shown under its exercise: click
+*Solution* to open it.
+:::

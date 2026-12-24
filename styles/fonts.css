@@ -1,0 +1,6 @@
+/* Web fonts (Google Fonts, SIL Open Font License).
+   STIX Two Text: body text; the formulas are set by MathJax in STIX Two
+   Math (styles/mathjax-config.html), so text and mathematics share the
+   same letters and digits. Fira Sans and Fira Mono: headings, labels,
+   menus and code. */
+@import url("https://fonts.googleapis.com/css2?family=Fira+Mono&family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,700;1,400;1,700&display=swap");

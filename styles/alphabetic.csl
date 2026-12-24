@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Alphabetic" style for the web version: mimics the biblatex
+     alphabetic style of the PDF ([Kle72], [BD85]...). The labels
+     (citation-label) are the ones computed by biblatex, copied by
+     _scripts/pre-render.py into _bibliography-web.json.
+     No default-locale: terms and quotation marks follow the book's lang. -->
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0"
+>
+  <info>
+    <title>Alphabetic (livrejs)</title>
+    <id>livrejs-alphabetic</id>
+    <updated>2026-10-02T00:00:00+00:00</updated>
+  </info>
+  <macro name="auteurs">
+    <names variable="author">
+      <name and="text" delimiter=", " delimiter-precedes-last="never"
+            initialize-with=". " name-as-sort-order="none"/>
+      <substitute>
+        <names variable="editor"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="titre">
+    <choose>
+      <if type="book report thesis" match="any">
+        <text variable="title" font-style="italic"/>
+      </if>
+      <else>
+        <text variable="title" quotes="true"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="annee">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+  <citation>
+    <layout prefix="[" suffix="]" delimiter="; ">
+      <text variable="citation-label"/>
+    </layout>
+  </citation>
+  <bibliography second-field-align="flush" entry-spacing="0">
+    <sort>
+      <key variable="citation-label"/>
+    </sort>
+    <layout suffix=".">
+      <text variable="citation-label" prefix="[" suffix="]"/>
+      <group delimiter=". ">
+        <text macro="auteurs"/>
+        <text macro="titre"/>
+        <group delimiter=", ">
+          <text variable="container-title" font-style="italic"/>
+          <group delimiter=" ">
+            <text variable="volume"/>
+            <text variable="issue" prefix="(" suffix=")"/>
+          </group>
+          <text variable="publisher"/>
+          <text variable="publisher-place"/>
+          <text macro="annee"/>
+          <text variable="page" prefix="p. "/>
+        </group>
+        <text variable="note"/>
+        <text variable="URL"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>

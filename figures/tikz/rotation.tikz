@@ -1,0 +1,21 @@
+% A triangle and its image under the rotation of centre O and angle 60°.
+% Labels are mathematics only: the figure serves both languages.
+\begin{tikzpicture}[scale=1.1, >=Stealth]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (1.6,0.3);
+  \coordinate (B) at (3.0,0.6);
+  \coordinate (C) at (2.0,1.6);
+  \begin{scope}[rotate=60]
+    \coordinate (A') at (1.6,0.3);
+    \coordinate (B') at (3.0,0.6);
+    \coordinate (C') at (2.0,1.6);
+  \end{scope}
+  \draw[gray!60, dashed] (O) -- (A) (O) -- (A');
+  \draw[->, sectioncolor!70] (1.0,0.19) arc[start angle=10.6, end angle=70.6, radius=1.02];
+  \node[sectioncolor] at (0.85,0.78) {$60^\circ$};
+  \fill[thmboxbg, draw=sectioncolor, thick] (A) -- (B) -- (C) -- cycle;
+  \fill[coveraccent!25, draw=coveraccent, thick] (A') -- (B') -- (C') -- cycle;
+  \fill (O) circle (1.4pt) node[below left] {$O$};
+  \node[below] at (A) {$A$};  \node[right] at (B) {$B$};  \node[above] at (C) {$C$};
+  \node[left] at (A') {$A'$}; \node[above] at (B') {$B'$}; \node[left] at (C') {$C'$};
+\end{tikzpicture}

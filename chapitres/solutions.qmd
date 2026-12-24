@@ -1,0 +1,12 @@
+# Solutions {.unnumbered}
+
+<!-- Dans le PDF, les solutions écrites par le paquet answers sont
+     regroupées ici, chapitre par chapitre. Sur le Web, chaque solution
+     se déplie sous son exercice. -->
+::: {.book-solutions}
+:::
+
+::: {.content-visible when-format="html"}
+Sur le Web, chaque solution se trouve sous son exercice : cliquez sur
+*Solution* pour l'afficher.
+:::

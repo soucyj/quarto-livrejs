@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this template, please cite it as below."
+title: "quarto-livrejs: a bilingual Quarto template for mathematics books"
+type: software
+authors:
+  - family-names: Soucy
+    given-names: Jérôme
+    affiliation: Université Laval
+license: MIT
+repository-code: "https://github.com/soucyj/quarto-livrejs"
+version: 1.0.0
+date-released: 2026-12-24
+keywords: [quarto, latex, mathematics, book, template, bilingual]

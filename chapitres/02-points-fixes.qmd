@@ -1,0 +1,156 @@
+# Itération et points fixes {#chap:fixed-points}
+
+Appuyez plusieurs fois sur la touche cosinus d'une calculatrice, en
+partant de n'importe quel nombre : l'affichage se stabilise à
+\num{0.739085}. Ce chapitre explique pourquoi et montre les renvois, les
+algorithmes, les programmes et une figure interactive.
+
+## Contractions {#sec:contractions}
+
+::: {.definition #def:contraction title="Contraction"}
+Une fonction $f\colon \R \to \R$ est une [contraction]{.defi} s'il existe
+une constante $k < 1$ telle que $|f(x) - f(y)| \le k\,|x - y|$ pour tous
+$x$ et $y$. Un [point fixe]{.defi} de $f$ est un nombre $x^\ast$ tel que
+$f(x^\ast) = x^\ast$.
+:::
+
+Une contraction rapproche les points, alors qu'une isométrie (définition
+\ref{def:transformation}, au chapitre \ref{chap:transformations})
+conserve leurs distances. Les renvois fonctionnent d'un chapitre à
+l'autre, sur le Web comme dans le PDF.
+
+::: {.theoreme #thm:banach title="Théorème du point fixe de Banach"}
+Une contraction $f$ de $\R$ a exactement un point fixe $x^\ast$. Pour
+toute valeur initiale $x_0$, la suite définie par
+\begin{equation}\label{eq:iteration}
+  x_{n+1} = f(x_n)
+\end{equation}
+converge vers $x^\ast$, et $|x_n - x^\ast| \le k^n\,|x_0 - x^\ast|$.
+:::
+
+::: {.demonstration}
+Si $x^\ast$ et $y^\ast$ sont des points fixes, alors
+$|x^\ast - y^\ast| = |f(x^\ast) - f(y^\ast)| \le k\,|x^\ast - y^\ast|$,
+donc $x^\ast = y^\ast$ puisque $k < 1$. Pour l'existence, la suite
+\eqref{eq:iteration} vérifie $|x_{n+1} - x_n| \le k^n |x_1 - x_0|$ :
+c'est une suite de Cauchy, elle converge donc vers un certain $x^\ast$,
+et $f(x^\ast) = x^\ast$ par continuité. L'inégalité s'obtient par
+récurrence [@Banach1922].
+:::
+
+::: {.lemme #lem:cosine title="Le cosinus est une contraction sur [0, 1]"}
+Sur $[0, 1]$, $|\cos x - \cos y| \le \sin(1)\,|x - y|$, et
+$\sin 1 \approx \num{0.841} < 1$.
+:::
+
+::: {.demonstration}
+Par le théorème des accroissements finis, $\cos x - \cos y = -\sin(c)\,(x - y)$
+pour un certain $c$ entre $x$ et $y$, et $0 \le \sin c \le \sin 1$ sur
+$[0, 1]$.
+:::
+
+Comme $\cos$ envoie $[0, 1]$ dans lui-même, le théorème \ref{thm:banach}
+s'applique : la calculatrice converge vers l'unique solution de
+$\cos x = x$. Chaque étape réduit l'erreur d'au moins \SI{15}{\percent}.[^angle]
+
+[^angle]: La calculatrice doit être en radians. En degrés, l'itération
+converge vers \ang{0.99985}, le point fixe de $x \mapsto \cos(x^\circ)$.
+
+## Calculer un point fixe {#sec:computing}
+
+::: {.algorithme #alg:fixed-point title="Itération de point fixe"}
+Entrées : une fonction $f$, une valeur initiale $x_0$, une tolérance
+$\varepsilon$.
+
+1. Calculer $x_{n+1} = f(x_n)$.
+2. Arrêter si $|x_{n+1} - x_n| < \varepsilon$ ; sinon, recommencer.
+:::
+
+Le programme \ref{lst:iteration} met en œuvre l'algorithme
+\ref{alg:fixed-point}.
+
+```{.python #lst:iteration caption="Itération de point fixe en Python."}
+from math import cos
+
+def point_fixe(f, x, eps=1e-10):
+    while abs(f(x) - x) >= eps:
+        x = f(x)
+    return x
+
+print(point_fixe(cos, 0.1))   # 0.7390851332...
+```
+
+La figure \ref{fig:cobweb} représente les itérations par une *toile
+d'araignée* : on monte jusqu'à la courbe, on rejoint la diagonale, et on
+recommence.
+
+::: {#fig:cobweb}
+![](../figures/tikz/cobweb.tikz)
+
+Diagramme en toile d'araignée de $x_{n+1} = \cos x_n$ à partir de
+$x_0 = \num{0.1}$.
+:::
+
+::: {.content-visible when-format="html"}
+::: {.interactive}
+**À vous.** Déplacez la valeur initiale et le nombre d'étapes : la toile
+aboutit toujours au même point. Cette figure, écrite en Observable JS,
+n'existe que dans la version Web ; le PDF montre la figure
+\ref{fig:cobweb}.
+
+```{ojs}
+//| echo: false
+viewof x0 = Inputs.range([0, 1.5], {value: 0.1, step: 0.01, label: "x₀"})
+viewof steps = Inputs.range([1, 25], {value: 7, step: 1, label: "Étapes"})
+```
+
+```{ojs}
+//| echo: false
+cobweb = {
+  const pts = [[x0, 0]];
+  let x = x0;
+  for (let k = 0; k < steps; k++) {
+    const y = Math.cos(x);
+    pts.push([x, y], [y, y]);
+    x = y;
+  }
+  return pts;
+}
+Plot.plot({
+  width: 460, height: 400, x: {domain: [0, 1.6]}, y: {domain: [0, 1.6]},
+  marks: [
+    Plot.line(d3.range(0, 1.6, 0.01), {x: d => d, y: d => Math.cos(d), stroke: "#1c3f6e", strokeWidth: 2}),
+    Plot.line([[0, 0], [1.6, 1.6]], {stroke: "#999"}),
+    Plot.line(cobweb, {stroke: "#c48e3a", strokeWidth: 1.5}),
+    Plot.dot([[0.739085, 0.739085]], {fill: "black", r: 3})
+  ]
+})
+```
+:::
+:::
+
+## Exercices {.unnumbered .exercices}
+
+:::: {.exercice #exo:sqrt}
+Montrez que $f(x) = \frac12\left(x + \frac{2}{x}\right)$ est une
+contraction sur $[1, 2]$ et trouvez son point fixe.
+
+::: solution
+$f'(x) = \frac12 - \frac{1}{x^2}$, donc $|f'(x)| \le \frac12$ sur
+$[1, 2]$, et $f$ envoie $[1, 2]$ dans lui-même. Le point fixe vérifie
+$x = 2/x$ : c'est $\sqrt 2 \approx \num{1.41421}$.
+:::
+::::
+
+:::: {.exercice .python #exo:speed}
+Comptez les itérations nécessaires au programme \ref{lst:iteration} pour
+$\cos$ et pour la fonction de l'exercice \ref{exo:sqrt}. Expliquez la
+différence.
+
+::: solution
+À partir de $x_0 = 1$ : environ 60 pour $\cos$, mais seulement 4 pour $f$ : au point fixe,
+$f'(\sqrt2) = 0$, donc l'erreur est à peu près élevée au carré à chaque
+étape, alors que pour $\cos$ elle est multipliée par
+$\sin x^\ast \approx \num{0.674}$.
+:::
+::::

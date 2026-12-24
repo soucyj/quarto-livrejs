@@ -1,0 +1,15 @@
+% ═══════════════════════════════════════════════════════════════════════
+%  Macros for the web version (MathJax)
+%
+%  MathJax twins of latex/macros.tex: the PDF does NOT read this file.
+%  Every macro used in a formula must be defined in both files.
+%  \num, \SI and \ang (siunitx) are handled by the filter, not by MathJax.
+% ═══════════════════════════════════════════════════════════════════════
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\col}[2]{\begin{pmatrix}#1\\ #2\end{pmatrix}}
+\newcommand{\mat}[4]{\begin{pmatrix}#1 & #2\\ #3 & #4\end{pmatrix}}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\renewcommand{\vec}[1]{\mathbf{#1}}
+\newcommand{\eu}{\mathrm{e}}

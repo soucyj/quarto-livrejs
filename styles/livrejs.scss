@@ -1,0 +1,467 @@
+// ═══════════════════════════════════════════════════════════════════════
+//  livrejs.scss — web theme matching latex/livrejs.cls
+//  Same colours (latex/livrejs-colors.sty), same fonts, same boxes. The
+//  labels the PDF puts in the left margin ("Definition 3.1") sit here at
+//  the top of each box.
+// ═══════════════════════════════════════════════════════════════════════
+
+/*-- scss:defaults --*/
+
+// Accent colours: those of livrejs-colors.sty
+$sectioncolor:   rgb(28, 63, 110);
+$coveraccent:    rgb(196, 142, 58);
+$covernavy:      rgb(13, 27, 51);
+$infocolor:      rgb(46, 125, 50);
+$classroomcolor: $coveraccent;
+
+// Box backgrounds: softened versions of the PDF ones, tuned to the
+// off-white page.
+$thmboxbg:       rgb(226, 232, 240);
+$histboxbg:      rgb(238, 233, 218);
+$classroomboxbg: rgb(242, 231, 210);
+$infoboxbg:      rgb(225, 234, 222);
+$excerptbg:      rgb(236, 234, 227);
+$codebg:         rgb(248, 248, 248);
+$interactivebg:  rgb(251, 250, 247);
+
+$primary: $sectioncolor;
+$link-color: $sectioncolor;
+$body-color: #1d1d1f;
+$body-bg: rgb(246, 244, 238);   // off-white page
+
+$font-family-sans-serif: "Fira Sans", "Helvetica Neue", Arial, sans-serif;
+// STIX Two Text matches the MathJax formulas set in STIX Two Math
+$font-family-serif: "STIX Two Text", "STIXGeneral", "Times New Roman", serif;
+$font-family-base: $font-family-serif;
+$font-family-monospace: "Fira Mono", Menlo, Consolas, monospace;
+$font-family-menus: $font-family-sans-serif;
+$headings-font-family: $font-family-sans-serif;
+$headings-color: $sectioncolor;
+$headings-font-weight: 700;
+$font-size-root: 18px;
+$line-height-base: 1.55;
+$code-color: $sectioncolor;
+
+/*-- scss:rules --*/
+
+// ── Body text ────────────────────────────────────────────────────────────
+body {
+  font-feature-settings: "kern", "liga";
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+// Ragged right: browsers justify poorly around unbreakable formulas
+main p, main li { text-align: left; }
+
+.sidebar, .quarto-title-meta, nav, #TOC, .sidebar-title {
+  font-family: $font-family-menus;
+}
+
+// Defined term: bold, heading colour (\defi)
+.defi { font-weight: 700; color: $sectioncolor; }
+.nowrap { white-space: nowrap; }
+.smallcaps {
+  font-family: $font-family-serif;
+  font-variant: normal;
+  font-variant-caps: small-caps;
+}
+
+// No-break spaces (wrapped by the filter): same width everywhere
+.nbsp, .nnbsp {
+  font-family: $font-family-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+.nnbsp { letter-spacing: -0.11em; }
+
+a.xref { text-decoration: none; }
+
+// ── Headings: number and rule as in the PDF ──────────────────────────────
+h1.title, .quarto-title .title {
+  font-family: $font-family-sans-serif;
+  font-weight: 700;
+  color: $sectioncolor;
+  border-bottom: 1.5px solid $sectioncolor;
+  padding-bottom: 0.4rem;
+}
+.chapter-number { color: $sectioncolor; margin-right: 0.6em; }
+main h2 {
+  font-size: 1.45rem;
+  border-bottom: 1px solid $sectioncolor;
+  padding-bottom: 0.3rem;
+  margin-top: 2.6rem;
+}
+main h3 { font-size: 1.15rem; margin-top: 2rem; }
+.header-section-number { color: $sectioncolor; margin-right: 0.5em; }
+.run-in-title { font-weight: 700; margin-right: 0.35em; }
+
+// ── Boxed environments (theorem, definition, example, remark...) ────────
+.env { margin: 1.6rem 0 1.4rem; }
+.env-head {
+  font-family: $font-family-sans-serif;
+  font-weight: 600;
+  color: $sectioncolor;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  margin-bottom: 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.1em;
+  align-items: baseline;
+  .bi { margin-right: 0.15em; }
+}
+.env-label { white-space: nowrap; }
+.env-body {
+  background: $thmboxbg;
+  padding: 0.75rem 1rem;
+  > :last-child, p:last-child { margin-bottom: 0; }
+}
+
+@mixin ruled-box($bg, $rule) {
+  .env-body { background: $bg; border-left: 3px solid $rule; }
+  .env-body.page-columns::before { background: $bg; border-left: 3px solid $rule; }
+}
+.env-historical { @include ruled-box($histboxbg, $sectioncolor); }
+.env-classroom {
+  .env-head { color: darken($classroomcolor, 8%); }
+  @include ruled-box($classroomboxbg, $classroomcolor);
+}
+.env-tool {
+  .env-head { color: $infocolor; }
+  @include ruled-box($infoboxbg, $infocolor);
+}
+
+// A box holding a margin note: Quarto stretches it (page-full) across the
+// screen. The background is then redrawn under the main column only.
+.env-body.page-columns.page-full {
+  position: relative;
+  isolation: isolate;
+  background: none;
+  border-left: none;
+  padding-left: 0;
+  padding-right: 0;
+  &::before {
+    content: "";
+    position: absolute;
+    grid-column: body-content-start / body-content-end;
+    inset: 0;
+    z-index: -1;
+    background: $thmboxbg;
+  }
+  &, .page-columns {
+    > :not(.column-margin):not(.page-columns) { margin-inline: 1rem; }
+  }
+}
+
+// ── Portraits (image beside text) ────────────────────────────────────────
+.portrait {
+  display: grid;
+  // width="0.3" on the block sets --portrait-width (default 24%)
+  grid-template-columns: minmax(7rem, var(--portrait-width, 24%)) 1fr;
+  column-gap: 1.1rem;
+  align-items: start;
+  margin-bottom: 0.7rem;
+  .portrait-image p { margin: 0; }
+  .portrait-photo { width: 100%; height: auto; display: block; }
+  .portrait-caption {
+    font-size: 0.72rem;
+    line-height: 1.3;
+    text-align: center;
+    margin-top: 0.3rem;
+  }
+  .portrait-text > :last-child { margin-bottom: 0; }
+}
+.portrait.portrait-right { grid-template-columns: 1fr minmax(7rem, var(--portrait-width, 24%)); }
+@media (max-width: 575.98px) {
+  .portrait, .portrait.portrait-right { grid-template-columns: 1fr; }
+  .portrait .portrait-image { max-width: 12rem; margin: 0 auto 0.8rem; }
+}
+
+// ── Excerpt: large quotation marks («» in French, “” in English) ─────────
+.excerpt {
+  position: relative;
+  background: $excerptbg;
+  border-left: 2.5px solid $sectioncolor;
+  padding: 0.9rem 1.4rem 0.9rem 2rem;
+  margin: 2rem 0 1.2rem;
+  &::before, &::after {
+    position: absolute;
+    font-family: $font-family-serif;
+    font-style: italic;
+    font-size: 3.4rem;
+    line-height: 1;
+    color: rgba($sectioncolor, 0.3);
+  }
+  &::before { content: "“"; left: 0.25rem; top: -0.8rem; }
+  &::after  { content: "”"; right: 0.2rem; bottom: -1.3rem; }
+  p:last-child { margin-bottom: 0; }
+}
+html[lang^="fr"] .excerpt {
+  &::before { content: "«"; }
+  &::after  { content: "»"; }
+}
+
+// ── Proofs ───────────────────────────────────────────────────────────────
+.proof-book {
+  margin: 0.6rem 0 1.2rem;
+  .qed { float: right; margin-left: 1em; }
+  &::after { content: ""; display: table; clear: both; }
+}
+
+// ── Figures and tables ───────────────────────────────────────────────────
+.figure-book {
+  margin: 1.6rem 0;
+  text-align: center;
+  p { text-align: center; margin-bottom: 0.4rem; }
+  // multiply: the white background of the figures takes the page colour
+  img { max-width: 100%; height: auto; mix-blend-mode: multiply; }
+}
+.figure-caption {
+  font-size: 0.9rem;
+  text-align: left;
+  line-height: 1.45;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+.figure-label, .listing-label {
+  font-family: $font-family-serif;
+  font-variant-caps: small-caps;
+}
+.table-book {
+  margin: 1.6rem 0;
+  .table-caption { margin: 0 0 0.6rem; max-width: 100%; }
+  table { margin-left: auto; margin-right: auto; }
+}
+
+// booktabs look
+table.table-booktabs, main table {
+  width: auto;
+  margin: 1rem auto;
+  border-collapse: collapse;
+  border-top: 1.5px solid $body-color;
+  border-bottom: 1.5px solid $body-color;
+  thead th, thead td {
+    border-bottom: 0.8px solid $body-color !important;
+    font-weight: 400;
+  }
+  th, td { border: none; padding: 0.25rem 0.8rem; }
+  tbody tr { border: none; }
+}
+
+// ── Lists labelled a), (a), (i) ──────────────────────────────────────────
+.list-paren ol, .list-parens ol { list-style: none; counter-reset: item; }
+.list-paren > ol > li, .list-parens > ol > li {
+  counter-increment: item;
+  position: relative;
+}
+.list-paren > ol > li::before {
+  position: absolute; left: -1.8em;
+  content: counter(item, lower-alpha) ")";
+}
+.list-paren > ol[type="i"] > li::before { content: counter(item, lower-roman) ")"; }
+.list-parens > ol > li::before {
+  position: absolute; left: -2em;
+  content: "(" counter(item, lower-alpha) ")";
+}
+.list-parens > ol[type="i"] > li::before { content: "(" counter(item, lower-roman) ")"; }
+.list-parens > ol[type="1"] > li::before { content: "(" counter(item) ")"; }
+.list-start > ol { counter-reset: item var(--start); }
+
+// ── Exercises and solutions ──────────────────────────────────────────────
+.exercise { margin: 1.4rem 0; padding-top: 0.2rem; }
+.exercise-label {
+  font-family: $font-family-sans-serif;
+  font-weight: 600;
+  color: $sectioncolor;
+  margin-right: 0.3em;
+}
+.exercise-python .exercise-label { color: $infocolor; }
+.exercise-classroom .exercise-label { color: darken($classroomcolor, 8%); }
+
+.solution-details {
+  margin: 0.4rem 0 0.8rem;
+  border-left: 3px solid rgba($sectioncolor, 0.35);
+  background: rgba($thmboxbg, 0.45);
+  > summary {
+    font-family: $font-family-sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $sectioncolor;
+    padding: 0.35rem 0.8rem;
+    cursor: pointer;
+    list-style: none;
+    &::-webkit-details-marker { display: none; }
+    &::before {
+      content: "▸";
+      display: inline-block;
+      margin-right: 0.45em;
+      transition: transform 0.15s;
+    }
+  }
+  &[open] > summary::before { transform: rotate(90deg); }
+  &[open] { padding-bottom: 0.6rem; }
+  > :not(summary) { padding: 0 1rem; }
+}
+
+// ── Code listings ────────────────────────────────────────────────────────
+.listing { margin: 1.2rem 0; }
+.listing-caption { font-size: 0.9rem; text-align: center; margin-bottom: 0.35rem; }
+div.sourceCode {
+  background: $codebg;
+  border: 0.5px solid rgba(#000, 0.25);
+  border-radius: 0;
+}
+.listing-python div.sourceCode { border-color: rgba($infocolor, 0.7); }
+
+// ── Bibliography ─────────────────────────────────────────────────────────
+#refs .csl-entry { margin-bottom: 0.35rem; }
+#refs .csl-left-margin { min-width: 4.5rem; color: $sectioncolor; }
+
+// ── Cover on the home page: link to the PDF ──────────────────────────────
+figure.cover {
+  float: right;
+  width: 240px;
+  margin: 0 0 1.2rem 1.8rem;
+  text-align: center;
+  a { display: block; }
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: 3px;
+    box-shadow: 0 6px 24px rgba($covernavy, 0.28);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  a:hover img, a:focus-visible img {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba($covernavy, 0.38);
+  }
+  figcaption {
+    font-family: $font-family-menus;
+    font-size: 0.85rem;
+    line-height: 1.35;
+    color: rgba($body-color, 0.65);
+    margin-top: 0.6rem;
+  }
+}
+@media (max-width: 767.98px) {
+  figure.cover { float: none; width: 200px; margin: 0 auto 1.5rem; }
+}
+
+// ── Sidebar, table of contents, navigation ──────────────────────────────
+.sidebar-title {
+  font-family: $font-family-menus;
+  color: $sectioncolor;
+  font-weight: 700;
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+.sidebar-navigation .sidebar-item {
+  font-size: 0.98rem;
+  line-height: 1.35;
+  .sidebar-item-container { padding: 0.15rem 0; }
+  a.sidebar-link, .sidebar-item-text { font-family: $font-family-menus; color: $sectioncolor; }
+  a.sidebar-link {
+    border-left: 2px solid transparent;
+    padding-left: 0.6rem;
+    transition: border-color 0.15s;
+    &:hover { font-weight: 700; border-left-color: rgba($coveraccent, 0.5); }
+    &:hover .sidebar-item-text, &.active .sidebar-item-text { font-weight: 700; }
+    &.active { font-weight: 700; border-left-color: $coveraccent; }
+  }
+}
+#TOC, nav[role="doc-toc"] {
+  font-size: 0.92rem;
+  h2, #toc-title {
+    font-family: $font-family-menus;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba($body-color, 0.55);
+    border: none;
+    margin-top: 0;
+  }
+  ul > li > a {
+    font-family: $font-family-menus;
+    color: $sectioncolor;
+    &:hover, &.active { color: $sectioncolor; font-weight: 700; }
+    &.active { border-left-color: $coveraccent; }
+  }
+  .sidebar & { margin-top: 1.6rem; }
+}
+
+// Wide screens: the left sidebar starts at the window edge, takes most of
+// the free horizontal space and sits on a radial lime → pale teal gradient.
+// Change $sidebar-gradient to recolour it.
+$sidebar-gradient: radial-gradient(ellipse 130% 75% at 50% 45%,
+  rgb(240, 251, 112) 0%, rgb(228, 246, 150) 35%,
+  rgb(206, 235, 190) 70%, rgb(190, 226, 230) 100%);
+
+@media (min-width: 992px) {
+  body.nav-sidebar.floating:not(.docked) .page-columns {
+    grid-template-columns:
+      [screen-start screen-start-inset page-start] 2.5rem
+      [page-start-inset] minmax(240px, 2fr)
+      [body-start-outset] 2.5rem
+      [body-start] 1.5em
+      [body-content-start] minmax(450px, calc(750px - 3em))
+      [body-content-end] 1.5em
+      [body-end] 40px
+      [body-end-outset] minmax(50px, 170px)
+      [page-end-inset] 40px
+      [page-end] 1fr
+      [screen-end-inset] 1.5em [screen-end];
+  }
+  body.nav-sidebar.floating #quarto-sidebar {
+    grid-column: screen-start / body-start-outset;
+    top: 0;
+    height: 100vh;
+    max-height: 100vh;
+    padding: 1.5rem 1.5rem 2rem;
+    background: $sidebar-gradient;
+    > * { width: 100%; max-width: 22rem; margin-inline: auto; padding-right: 0; }
+    .sidebar-search .aa-DetachedSearchButton,
+    .sidebar-search input { background: rgba(255, 255, 255, 0.7); }
+    // active item: blue rule (gold is lost on lime)
+    a.sidebar-link.active, #TOC a.active { border-left-color: $sectioncolor; }
+    a.sidebar-link:hover { border-left-color: rgba($sectioncolor, 0.4); }
+  }
+}
+.page-navigation {
+  font-family: $font-family-menus;
+  .nav-page a { color: $sectioncolor; }
+}
+
+// ── Interactive figures (web only) ───────────────────────────────────────
+.interactive {
+  margin: 1.6rem 0;
+  padding: 0.9rem 1.1rem 1rem;
+  border: 1px solid rgba($sectioncolor, 0.25);
+  border-top: 3px solid $sectioncolor;
+  background: $interactivebg;
+  > p:first-child { font-size: 0.95rem; }
+  svg { display: block; margin: 0.4rem auto 0; max-width: 100%; }
+  form, .observablehq--inspect { font-family: $font-family-sans-serif; font-size: 0.85rem; }
+  form { --label-width: 9rem; }
+  label { font-family: $font-family-sans-serif; }
+}
+
+// ── Small screens: wide formulas and tables scroll horizontally ─────────
+mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 0.1rem 0;
+}
+@media (max-width: 767.98px) {
+  main table { display: block; overflow-x: auto; max-width: 100%; }
+  .env-body { padding: 0.6rem 0.75rem; }
+  .nowrap { white-space: normal; }
+  mjx-container:not([display="true"]) {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    vertical-align: middle;
+  }
+}

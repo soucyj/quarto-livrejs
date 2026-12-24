@@ -1,0 +1,9 @@
+<!-- Formulas in STIX Two Math, matching the body text in STIX Two Text.
+     MathJax 4 breaks inline formulas at line ends by default: each formula
+     is kept in one piece, as in the PDF. -->
+<script>
+window.MathJax = {
+  output: { font: "mathjax-stix2" },
+  chtml: { linebreaks: { inline: false } }
+};
+</script>

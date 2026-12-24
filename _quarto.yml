@@ -1,0 +1,61 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  quarto-livrejs — shared configuration (both languages)
+#
+#  One source, two outputs per language (web site and PDF), two languages
+#  selected by Quarto profiles:
+#    quarto render                 → English book in _book/en/ (default)
+#    quarto render --profile fr    → French book in _book/fr/
+#    quarto preview --profile fr   → live preview of the French book
+#  Language-specific settings (title, chapters, lang) are in
+#  _quarto-en.yml and _quarto-fr.yml.
+# ═══════════════════════════════════════════════════════════════════════
+project:
+  type: book
+  # label index, web bibliography, TikZ figures → SVG
+  pre-render: python3 _scripts/pre-render.py
+  # web cover (first page of the PDF) and language chooser
+  post-render: python3 _scripts/post-render.py
+  resources:
+    - figures/web/**
+
+profile:
+  default: en
+  group: [en, fr]
+
+bibliography: references.bib
+number-sections: true
+number-depth: 3
+
+# The filter runs before Quarto (pre-ast): it handles the .theorem,
+# .proof, .solution... blocks itself.
+filters:
+  - path: _filters/livrejs.lua
+    at: pre-ast
+
+format:
+  html:
+    theme: [cosmo, styles/livrejs.scss]
+    css: styles/fonts.css
+    include-in-header: styles/mathjax-config.html
+    include-after-body: styles/toc-fix.html
+    # MathJax 4 ("nofont" build): the formula font (STIX Two Math) is
+    # chosen in styles/mathjax-config.html.
+    html-math-method:
+      method: mathjax
+      url: "https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml-nofont.js"
+    toc: true
+    toc-location: left
+    toc-depth: 3
+    code-copy: true
+    code-overflow: wrap
+    highlight-style: github
+    reference-location: margin
+    citation-location: document
+    link-citations: true
+    csl: styles/alphabetic.csl
+    bibliography: _bibliography-web.json
+  pdf:
+    template: latex/template.tex
+    pdf-engine: lualatex
+    cite-method: biblatex
+    keep-tex: true

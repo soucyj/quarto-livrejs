@@ -1,0 +1,23 @@
+<!-- Tracking of the current section in the table of contents.
+     1. Quarto escapes the colon of identifiers (#sec\:intro) in
+        data-scroll-target, then passes that value to getElementById: no
+        section is found and the first link stays active. The escape is
+        removed before quarto.js reads the links.
+     2. Quarto only handles the first event of a burst of scroll events:
+        after a click in the table, the page sometimes stops without the
+        active section being recomputed. The computation is run once more
+        when scrolling ends. -->
+<script>
+document.querySelectorAll('a[data-scroll-target^="#"]').forEach(function (a) {
+  a.setAttribute('data-scroll-target', a.getAttribute('data-scroll-target').replace(/\\/g, ''));
+});
+(function () {
+  var timer = null;
+  var rerun = function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () { document.dispatchEvent(new Event('scroll')); }, 120);
+  };
+  window.addEventListener('scroll', function (e) { if (e.isTrusted) rerun(); }, { passive: true });
+  window.addEventListener('hashchange', rerun);
+})();
+</script>

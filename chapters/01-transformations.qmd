@@ -1,0 +1,156 @@
+# Transformations of the plane {#chap:transformations}
+
+In 1872, Felix Klein proposed to classify geometries by the
+transformations they leave unchanged [@Klein1872].[^klein] This first
+chapter shows, on that theme, the building blocks of the template:
+boxed environments, proofs, numbered equations, figures, tables and
+exercises.
+
+[^klein]: This is the *Erlangen programme*. Footnotes become margin
+notes in the web version and footnotes in the PDF.
+
+## Definitions {#sec:definitions}
+
+::: {.definition #def:transformation title="Transformation"}
+A [transformation]{.defi} of the plane is a bijection $f$ from the plane
+onto itself. An [isometry]{.defi} is a transformation that preserves
+distances: $\norm{f(P) - f(Q)} = \norm{P - Q}$ for all points $P$ and
+$Q$.
+:::
+
+Every isometry we will meet is *affine*: in coordinates, it has the form
+\begin{equation}\label{eq:affine}
+  f\col{x}{y} = \mat{a}{b}{c}{d}\col{x}{y} + \col{e}{f},
+\end{equation}
+where the matrix is orthogonal. Equation \eqref{eq:affine} is numbered
+by LaTeX in the PDF and by the filter on the web, with the same number.
+
+::: {.example #ex:rotation title="Rotation about the origin"}
+The rotation of angle $\theta$ about the origin is
+$$
+  r_\theta\col{x}{y} = \mat{\cos\theta}{-\sin\theta}{\sin\theta}{\cos\theta}\col{x}{y}.
+$$
+For $\theta = 60^\circ$, the point $(1, 0)$ goes to
+$\left(\tfrac12, \tfrac{\sqrt3}{2}\right) \approx (\num{0.5}, \num{0.866})$:
+see figure \ref{fig:rotation}.
+:::
+
+::: {#fig:rotation}
+![](../figures/tikz/rotation.tikz)
+
+The triangle $ABC$ and its image $A'B'C'$ under the rotation of centre
+$O$ and angle $60^\circ$. The figure is written once in TikZ: it is
+included as is in the PDF and converted to SVG for the web.
+:::
+
+::: {.remark #rem:numbers title="Numbers"}
+`\num{1234567.891}` prints \num{1234567.891}: digits grouped by three, a
+decimal point in English and a decimal comma in French. It follows the
+`lang` of the book, in the PDF (siunitx) as on the web.
+:::
+
+## Isometries {#sec:isometries}
+
+::: {.theorem #thm:composition title="Composition of isometries"}
+The composition of two isometries is an isometry, and so is the inverse
+of an isometry. The isometries of the plane form a group.
+:::
+
+::: {.proof}
+If $f$ and $g$ preserve distances, then
+$\norm{f(g(P)) - f(g(Q))} = \norm{g(P) - g(Q)} = \norm{P - Q}$. If $f$
+preserves distances, applying this equality to $f^{-1}(P)$ and
+$f^{-1}(Q)$ shows that $f^{-1}$ does too. The identity is an isometry
+and composition is associative.
+:::
+
+::: {.corollary #cor:rotations title="Rotations"}
+The rotations about a fixed point form a subgroup of the isometries.
+:::
+
+Table \ref{tab:isometries} lists the four kinds of isometries of the
+plane, classified by their fixed points.
+
+::: {#tab:isometries}
+The isometries of the plane.
+
+| Isometry        | Preserves orientation | Fixed points        |
+|:----------------|:---------------------:|:--------------------|
+| Translation     | yes                   | none (if not $\mathrm{id}$) |
+| Rotation        | yes                   | the centre          |
+| Reflection      | no                    | a line              |
+| Glide reflection| no                    | none                |
+:::
+
+::: {.historical #hist:euclid title="Euclid and the first definitions" needspace="14"}
+::: {.portrait src="../figures/portraits/euclide.jpg" caption="Euclid, as imagined by Justus van Gent around 1474." credit="Public domain, Wikimedia Commons."}
+Euclid's *Elements* (around 300 BC) open with twenty-three definitions,
+then five postulates. The fourth proposition of Book I proves the
+side-angle-side criterion by *moving* one triangle onto another: a
+transformation, two thousand years before Klein [@Heath1908].
+:::
+:::
+
+::: {.excerpt}
+A point is that which has no part. A line is breadthless length.
+
+--- Euclid, *Elements*, Book I, definitions 1 and 2 [@Heath1908]
+:::
+
+::: {.classroom #cls:tracing title="Tracing paper"}
+Before any formula, students can find the image of a figure under a
+rotation with tracing paper and a pin at the centre. The formula of
+example \ref{ex:rotation} then explains what they observed.
+:::
+
+::: {.tool #tool:geogebra title="GeoGebra"}
+The *Rotate around Point* tool of GeoGebra draws $A'B'C'$ from $ABC$;
+moving a vertex shows that distances and angles are preserved.
+:::
+
+## Exercises {.unnumbered .exercises}
+
+:::: {.exercise #exo:composition}
+Let $r$ be the rotation of angle $90^\circ$ about the origin and $s$ the
+reflection in the $x$-axis.
+
+a) Give the matrices of $r$ and $s$.
+b) Compute $r \circ s$ and $s \circ r$. Are they equal?
+
+::: solution
+a) $r = \mat{0}{-1}{1}{0}$ and $s = \mat{1}{0}{0}{-1}$.
+b) $r \circ s = \mat{0}{1}{1}{0}$ (reflection in $y = x$) and
+   $s \circ r = \mat{0}{-1}{-1}{0}$ (reflection in $y = -x$): they differ,
+   the group is not commutative.
+:::
+::::
+
+:::: {.exercise .python #exo:python}
+Write a Python function that applies the rotation of example
+\ref{ex:rotation} to a list of points, and check that it preserves the
+distance between $(1, 2)$ and $(4, 6)$.
+
+::: solution
+```python
+from math import cos, sin, radians, dist
+
+def rotate(points, angle):
+    t = radians(angle)
+    return [(x*cos(t) - y*sin(t), x*sin(t) + y*cos(t)) for x, y in points]
+
+P, Q = rotate([(1, 2), (4, 6)], 60)
+print(dist(P, Q))   # 5.0, like dist((1, 2), (4, 6))
+```
+:::
+::::
+
+:::: {.exercise .classroom #exo:classroom}
+Design a ten-minute activity in which students discover, with tracing
+paper, that a rotation preserves angles.
+
+::: solution
+For instance: draw a triangle, trace it, rotate the tracing paper about
+a pinned point, prick the vertices through, then measure the angles of
+both triangles with a protractor and compare.
+:::
+::::

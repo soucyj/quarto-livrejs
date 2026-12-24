@@ -1,0 +1,20 @@
+% ═══════════════════════════════════════════════════════════════════════
+%  Macros and TikZ settings of the book — read by the PDF and by the
+%  standalone TikZ figures (converted to SVG for the web).
+%
+%  A macro used in a formula must ALSO be defined in macros-mathjax.tex,
+%  which the web version (MathJax) reads instead of this file.
+% ═══════════════════════════════════════════════════════════════════════
+\usetikzlibrary{calc, arrows.meta, angles, quotes, patterns, positioning}
+
+% Number sets
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+% Geometry of the plane
+\newcommand{\col}[2]{\begin{pmatrix}#1\\ #2\end{pmatrix}}
+\newcommand{\mat}[4]{\begin{pmatrix}#1 & #2\\ #3 & #4\end{pmatrix}}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\renewcommand{\vec}[1]{\mathbf{#1}}
+% Upright constant e
+\newcommand{\eu}{\mathrm{e}}

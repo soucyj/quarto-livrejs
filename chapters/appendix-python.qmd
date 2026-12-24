@@ -1,0 +1,16 @@
+# Python in a nutshell {#app:python}
+
+Appendices are lettered: this one is appendix \ref{app:python}, and its
+environments are numbered A.1, A.2, and so on.
+
+::: {.tool #tool:install title="Installing Python"}
+Install Python 3 from [python.org](https://www.python.org) or with a
+distribution such as Anaconda. The examples of this book use only the
+standard library (`math`).
+:::
+
+::: {.remark #rem:float title="Floating-point numbers"}
+`0.1 + 0.2 == 0.3` is `False` in Python: the binary representation of
+\num{0.1} is not exact. Compare floating-point numbers with a tolerance,
+as listing \ref{lst:iteration} does.
+:::

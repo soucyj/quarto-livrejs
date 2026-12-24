@@ -1,0 +1,21 @@
+% Cobweb diagram of x_{n+1} = cos(x_n) from x_0 = 0.1 (coordinates
+% computed once with Python). Static twin of the interactive figure.
+\begin{tikzpicture}
+  \begin{axis}[width=9cm, height=8cm, axis lines=middle,
+      xmin=0, xmax=1.15, ymin=0, ymax=1.15,
+      xtick={0,0.5,1}, ytick={0,0.5,1},
+      xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(1,0)}, anchor=west},
+      every axis y label/.style={at={(0,1)}, anchor=south}]
+    \addplot[domain=0:1.15, samples=60, thick, sectioncolor] {cos(deg(x))};
+    \addplot[domain=0:1.15, gray] {x};
+    \addplot[coveraccent, thick] coordinates {
+      (0.1000,0.0000) (0.1000,0.9950) (0.9950,0.9950) (0.9950,0.5445)
+      (0.5445,0.5445) (0.5445,0.8554) (0.8554,0.8554) (0.8554,0.6559)
+      (0.6559,0.6559) (0.6559,0.7925) (0.7925,0.7925) (0.7925,0.7021)
+      (0.7021,0.7021) (0.7021,0.7635) (0.7635,0.7635)};
+    \addplot[only marks, mark=*, mark size=1.6pt] coordinates {(0.7391,0.7391)};
+    \node[sectioncolor, anchor=west] at (axis cs:0.1,1.07) {$y=\cos x$};
+    \node[gray, anchor=west] at (axis cs:1.0,0.9) {$y=x$};
+    \node[anchor=north west] at (axis cs:0.74,0.72) {$x^\ast$};
+  \end{axis}
+\end{tikzpicture}

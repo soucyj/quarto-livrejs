@@ -1,0 +1,146 @@
+# Iteration and fixed points {#chap:fixed-points}
+
+Press the cosine key of a calculator over and over, starting from any
+number: the display settles on \num{0.739085}. This chapter explains why,
+and shows cross-references, algorithms, code and an interactive figure.
+
+## Contractions {#sec:contractions}
+
+::: {.definition #def:contraction title="Contraction"}
+A function $f\colon \R \to \R$ is a [contraction]{.defi} if there is a
+constant $k < 1$ such that $|f(x) - f(y)| \le k\,|x - y|$ for all $x$
+and $y$. A [fixed point]{.defi} of $f$ is a number $x^\ast$ such that
+$f(x^\ast) = x^\ast$.
+:::
+
+A contraction brings points closer together, whereas an isometry
+(definition \ref{def:transformation}, in chapter
+\ref{chap:transformations}) keeps their distances. Cross-references work
+across chapters, on the web as in the PDF.
+
+::: {.theorem #thm:banach title="Banach fixed-point theorem"}
+A contraction $f$ of $\R$ has exactly one fixed point $x^\ast$. For every
+starting value $x_0$, the sequence defined by
+\begin{equation}\label{eq:iteration}
+  x_{n+1} = f(x_n)
+\end{equation}
+converges to $x^\ast$, and $|x_n - x^\ast| \le k^n\,|x_0 - x^\ast|$.
+:::
+
+::: {.proof}
+If $x^\ast$ and $y^\ast$ are fixed points, then
+$|x^\ast - y^\ast| = |f(x^\ast) - f(y^\ast)| \le k\,|x^\ast - y^\ast|$,
+hence $x^\ast = y^\ast$ since $k < 1$. For the existence, the sequence
+\eqref{eq:iteration} satisfies $|x_{n+1} - x_n| \le k^n |x_1 - x_0|$: it
+is a Cauchy sequence, so it converges to some $x^\ast$, and $f(x^\ast) =
+x^\ast$ by continuity. The bound follows by induction [@Banach1922].
+:::
+
+::: {.lemma #lem:cosine title="The cosine is a contraction on [0, 1]"}
+On $[0, 1]$, $|\cos x - \cos y| \le \sin(1)\,|x - y|$, and
+$\sin 1 \approx \num{0.841} < 1$.
+:::
+
+::: {.proof}
+By the mean value theorem, $\cos x - \cos y = -\sin(c)\,(x - y)$ for some
+$c$ between $x$ and $y$, and $0 \le \sin c \le \sin 1$ on $[0, 1]$.
+:::
+
+Since $\cos$ maps $[0, 1]$ into itself, theorem \ref{thm:banach} applies:
+the calculator converges to the unique solution of $\cos x = x$. Each
+step reduces the error by at least \SI{15}{\percent}.[^angle]
+
+[^angle]: The calculator must be in radians. In degrees, the iteration
+converges to \ang{0.99985}, the fixed point of $x \mapsto \cos(x^\circ)$.
+
+## Computing a fixed point {#sec:computing}
+
+::: {.algorithm #alg:fixed-point title="Fixed-point iteration"}
+Input: a function $f$, a starting value $x_0$, a tolerance $\varepsilon$.
+
+1. Compute $x_{n+1} = f(x_n)$.
+2. Stop when $|x_{n+1} - x_n| < \varepsilon$; otherwise, repeat.
+:::
+
+Listing \ref{lst:iteration} implements algorithm \ref{alg:fixed-point}.
+
+```{.python #lst:iteration caption="Fixed-point iteration in Python."}
+from math import cos
+
+def fixed_point(f, x, eps=1e-10):
+    while abs(f(x) - x) >= eps:
+        x = f(x)
+    return x
+
+print(fixed_point(cos, 0.1))   # 0.7390851332...
+```
+
+Figure \ref{fig:cobweb} shows the iterations as a *cobweb*: go up to the
+curve, across to the diagonal, and again.
+
+::: {#fig:cobweb}
+![](../figures/tikz/cobweb.tikz)
+
+Cobweb diagram of $x_{n+1} = \cos x_n$ from $x_0 = \num{0.1}$.
+:::
+
+::: {.content-visible when-format="html"}
+::: {.interactive}
+**Try it.** Move the starting value and the number of steps: the cobweb
+always ends at the same point. This figure, written in Observable JS,
+exists only in the web version; the PDF shows figure \ref{fig:cobweb}.
+
+```{ojs}
+//| echo: false
+viewof x0 = Inputs.range([0, 1.5], {value: 0.1, step: 0.01, label: "x₀"})
+viewof steps = Inputs.range([1, 25], {value: 7, step: 1, label: "Steps"})
+```
+
+```{ojs}
+//| echo: false
+cobweb = {
+  const pts = [[x0, 0]];
+  let x = x0;
+  for (let k = 0; k < steps; k++) {
+    const y = Math.cos(x);
+    pts.push([x, y], [y, y]);
+    x = y;
+  }
+  return pts;
+}
+Plot.plot({
+  width: 460, height: 400, x: {domain: [0, 1.6]}, y: {domain: [0, 1.6]},
+  marks: [
+    Plot.line(d3.range(0, 1.6, 0.01), {x: d => d, y: d => Math.cos(d), stroke: "#1c3f6e", strokeWidth: 2}),
+    Plot.line([[0, 0], [1.6, 1.6]], {stroke: "#999"}),
+    Plot.line(cobweb, {stroke: "#c48e3a", strokeWidth: 1.5}),
+    Plot.dot([[0.739085, 0.739085]], {fill: "black", r: 3})
+  ]
+})
+```
+:::
+:::
+
+## Exercises {.unnumbered .exercises}
+
+:::: {.exercise #exo:sqrt}
+Show that $f(x) = \frac12\left(x + \frac{2}{x}\right)$ is a contraction
+on $[1, 2]$ and find its fixed point.
+
+::: solution
+$f'(x) = \frac12 - \frac{1}{x^2}$, so $|f'(x)| \le \frac12$ on $[1, 2]$,
+and $f$ maps $[1, 2]$ into itself. The fixed point satisfies $x = 2/x$:
+it is $\sqrt 2 \approx \num{1.41421}$.
+:::
+::::
+
+:::: {.exercise .python #exo:speed}
+Count the iterations needed by listing \ref{lst:iteration} for $\cos$
+and for the function of exercise \ref{exo:sqrt}. Explain the difference.
+
+::: solution
+From $x_0 = 1$: about 60 for $\cos$ but only 4 for $f$: at the fixed point, $f'(\sqrt2)
+= 0$, so the error is roughly squared at each step, whereas for $\cos$
+it is multiplied by $\sin x^\ast \approx \num{0.674}$.
+:::
+::::

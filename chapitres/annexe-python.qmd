@@ -1,0 +1,16 @@
+# Python en bref {#app:python}
+
+Les annexes sont numérotées par des lettres : celle-ci est l'annexe
+\ref{app:python}, et ses environnements sont numérotés A.1, A.2, etc.
+
+::: {.outil #tool:install title="Installer Python"}
+Installez Python 3 depuis [python.org](https://www.python.org) ou avec
+une distribution comme Anaconda. Les exemples de ce livre n'utilisent que
+la bibliothèque standard (`math`).
+:::
+
+::: {.remarque #rem:float title="Nombres à virgule flottante"}
+En Python, `0.1 + 0.2 == 0.3` vaut `False` : la représentation binaire
+de \num{0.1} n'est pas exacte. On compare des nombres à virgule flottante
+avec une tolérance, comme le fait le programme \ref{lst:iteration}.
+:::

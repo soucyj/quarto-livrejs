@@ -1,0 +1,103 @@
+<!-- Home page of both books. Quarto requires one index.qmd at the root of
+     the project: each language has its own block, shown only for its
+     profile (when-profile). In the PDF, the .credits block becomes the
+     cover, the credits page and the table of contents; the heading gives
+     the title of the credits page. -->
+
+::: {.content-visible when-profile="en"}
+# About this book {.unnumbered .preface}
+
+<!-- Web only: the cover (first page of the PDF, made by
+     _scripts/post-render.py) links to the PDF. -->
+::: {.content-visible when-format="html"}
+```{=html}
+<figure class="cover">
+  <a href="book.pdf" download title="Download the PDF">
+    <img src="cover.png" alt="Cover of the book"
+         onerror="this.closest('figure').remove()">
+  </a>
+  <figcaption>Click the cover to download the PDF.</figcaption>
+</figure>
+```
+:::
+
+::: {.credits}
+This short book shows everything the **quarto-livrejs** template can do.
+One Markdown source gives a web site and a PDF typeset by LaTeX, in
+English and in French: numbered theorems and definitions in coloured
+boxes, exercises with solutions gathered at the end of the book, TikZ
+figures, booktabs tables, code listings, margin notes, an alphabetic
+bibliography, a portrait beside a historical note and an interactive
+figure in the web version.
+
+Replace the two chapters with your own: everything you need is explained
+in the README of the repository.
+
+\medskip
+
+© 2026 Your Name. The template is released under the MIT licence. The
+portrait of Euclid is in the public domain.
+:::
+
+::: {.content-visible when-format="html"}
+## A quick tour {.unnumbered}
+
+- Chapter [1](chapters/01-transformations.qmd): definitions, theorems and
+  proofs, numbered equations, a TikZ figure, a table, a historical note
+  with a portrait, a quotation, boxes for the classroom and for software
+  tools, and exercises of three kinds.
+- Chapter [2](chapters/02-fixed-points.qmd): cross-references to chapter
+  1, an algorithm, a Python listing, numbers typeset with siunitx, a
+  margin note and an interactive figure (web only).
+- [Appendix A](chapters/appendix-python.qmd): lettered numbering.
+- [Solutions](chapters/solutions.qmd) and [References](chapters/references.qmd).
+:::
+:::
+
+::: {.content-visible when-profile="fr"}
+# À propos de ce livre {.unnumbered .preface}
+
+::: {.content-visible when-format="html"}
+```{=html}
+<figure class="cover">
+  <a href="livre.pdf" download title="Télécharger le PDF">
+    <img src="cover.png" alt="Couverture du livre"
+         onerror="this.closest('figure').remove()">
+  </a>
+  <figcaption>Cliquez sur la couverture pour télécharger le PDF.</figcaption>
+</figure>
+```
+:::
+
+::: {.credits}
+Ce court livre montre tout ce que permet le gabarit **quarto-livrejs**.
+Une seule source Markdown donne un site Web et un PDF composé par LaTeX,
+en français et en anglais : théorèmes et définitions numérotés dans des
+encadrés de couleur, exercices dont les solutions sont regroupées à la fin
+du livre, figures TikZ, tableaux booktabs, programmes, notes en marge,
+bibliographie alphabétique, portrait à côté d'une note historique et
+figure interactive dans la version Web.
+
+Remplacez les deux chapitres par les vôtres : tout ce qu'il faut savoir
+est expliqué dans le fichier LISEZMOI du dépôt.
+
+\medskip
+
+© 2026 Votre nom. Le gabarit est distribué sous licence MIT. Le portrait
+d'Euclide est dans le domaine public.
+:::
+
+::: {.content-visible when-format="html"}
+## Visite guidée {.unnumbered}
+
+- Chapitre [1](chapitres/01-transformations.qmd) : définitions, théorèmes
+  et démonstrations, équations numérotées, figure TikZ, tableau, note
+  historique avec portrait, citation, encadrés « Pour la classe » et
+  « Outil », exercices de trois types.
+- Chapitre [2](chapitres/02-points-fixes.qmd) : renvois au chapitre 1,
+  algorithme, programme Python, nombres composés avec siunitx, note en
+  marge et figure interactive (Web seulement).
+- [Annexe A](chapitres/annexe-python.qmd) : numérotation par lettre.
+- [Solutions](chapitres/solutions.qmd) et [Bibliographie](chapitres/bibliographie.qmd).
+:::
+:::
